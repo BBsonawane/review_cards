@@ -1,10 +1,19 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Card admin</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"></head>
-<body><main class="wrap" style="padding-block:32px"><h1>Cards</h1>
-<p class="actions" style="margin:20px 0 12px"><button class="btn" id="create">Create 10 cards</button></p>
-<input id="search" type="search" placeholder="Search code or shop" aria-label="Search code or shop">
-<p class="msg" id="status" role="status">Loading cards…</p><div id="list"></div></main>
-<template id="row"><form class="row" novalidate><code></code><span class="scans"></span>
-<label>Shop name<input name="shop" maxlength="80"></label><label>Google review link<input name="url" type="url" placeholder="https://g.page/r/…/review"></label>
-<div class="actions"><button class="btn">Save</button><button type="button" class="btn ghost qr">Download QR</button><button type="button" class="btn ghost copy">Copy card link</button></div><p class="msg" role="status"></p></form></template>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script><script src="/admin/admin.js"></script></body></html>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Instrument+Sans:wght@400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/admin/admin.css"></head>
+<body><main class="wrap"><h1>Cards</h1><p id="summary">Loading cards…</p>
+<nav class="actions"><button class="btn ghost" data-tab="create">Create</button><button class="btn ghost" data-tab="free">Not used</button><button class="btn ghost" data-tab="used">In use</button></nav>
+<p class="msg" id="status" role="status"></p>
+<form id="create" novalidate><label for="qty">How many cards?</label>
+<div class="qty"><button type="button" class="btn ghost" id="minus" aria-label="One less">−</button><input id="qty" type="number" min="1" step="1" value="1" inputmode="numeric"><button type="button" class="btn ghost" id="plus" aria-label="One more">+</button></div>
+<button class="btn" id="make">Create cards</button></form>
+<section id="manage" hidden>
+<div class="tools"><input id="search" type="search" placeholder="Search code, shop or phone" aria-label="Search"><select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="scans">Most scans</option><option value="shop">Shop name</option></select></div>
+<div class="actions"><label class="check"><input type="checkbox" id="all"> Select all</label><button class="btn ghost" data-bulk="zip">Download QR ZIP</button><button class="btn ghost" data-bulk="printed">Mark printed</button><button class="btn danger" data-bulk="delete">Delete</button></div>
+<div id="list"></div></section></main>
+<template id="row"><article class="row"><input type="checkbox" class="pick"><details><summary><code></code> <span class="info"></span></summary>
+<form novalidate><label>Shop name<input name="shop" maxlength="80"></label><label>Google review link<input name="review_url" type="url" placeholder="https://g.page/r/…/review"></label><label>Shop phone<input name="phone" type="tel" maxlength="20"></label><label>Note<input name="note" maxlength="300"></label>
+<div class="actions"><label class="check"><input type="checkbox" name="printed"> Printed</label><label class="check"><input type="checkbox" name="paid"> Paid</label></div>
+<div class="actions"><button class="btn">Save</button><button type="button" class="btn ghost" data-act="test">Test link</button><button type="button" class="btn ghost" data-act="qr">Download QR</button><button type="button" class="btn ghost" data-act="copy">Copy card link</button><button type="button" class="btn ghost" data-act="reset">Reset</button><button type="button" class="btn danger" data-act="delete">Delete</button></div>
+<p class="msg" role="status"></p></form></details></article></template>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><script src="/admin/admin.js"></script></body></html>
