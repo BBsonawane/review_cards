@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Card admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"></head>
+<body><main class="wrap" style="padding-block:32px"><h1>Cards</h1>
+<p class="actions" style="margin:20px 0 12px"><button class="btn" id="create">Create 10 cards</button></p>
+<input id="search" type="search" placeholder="Search code or shop" aria-label="Search code or shop">
+<p class="msg" id="status" role="status">Loading cards…</p><div id="list"></div></main>
+<template id="row"><form class="row" novalidate><code></code><span class="scans"></span>
+<label>Shop name<input name="shop" maxlength="80"></label><label>Google review link<input name="url" type="url" placeholder="https://g.page/r/…/review"></label>
+<div class="actions"><button class="btn">Save</button><button type="button" class="btn ghost qr">Download QR</button><button type="button" class="btn ghost copy">Copy card link</button></div><p class="msg" role="status"></p></form></template>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script><script src="/admin/admin.js"></script></body></html>
