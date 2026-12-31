@@ -4,11 +4,18 @@ import { onRequest as cards } from '../functions/api/cards.js';
 
 export default {
   async fetch(request, env) {
-    const path = new URL(request.url).pathname;
+    const { pathname: path, origin } = new URL(request.url);
     const card = path.match(/^\/r\/([^/]+)$/);
     if (card) return scan({ request, env, params: { code: card[1] } });
     if (path === '/admin' || path.startsWith('/admin/') || path.startsWith('/api/'))
       return auth({ request, env, next: () => path === '/api/cards' ? cards({ request, env }) : env.ASSETS.fetch(request) });
-    return env.ASSETS.fetch(request);
+    if (path === '/sitemap.xml') {
+      const urls = ['/', '/about', '/contact', '/privacy', '/terms', '/refunds'].map(p => `<url><loc>${origin}${p}</loc></url>`).join('');
+      return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`, { headers: { 'Content-Type': 'application/xml' } });
+    }
+    const res = await env.ASSETS.fetch(request);
+    if (res.status !== 404) return res;
+    const page = await env.ASSETS.fetch(new URL('/404', origin));
+    return new Response(page.body, { status: 404, headers: page.headers });
   }
 };

@@ -1,33 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>YourBrand – Google review cards, NFC and QR</title>
-<meta name="description" content="A tap or scan opens your Google review page. One-time payment.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css"></head><body>
-<header class="wrap bar"><b class="brand">YourBrand</b><a class="btn" data-wa>Order on WhatsApp</a></header>
+<title>Tritavix – Google review cards with NFC and QR</title><meta name="description" content="A tap or scan opens your Google review page. ₹999 once. Thane and Mumbai."><meta property="og:title" content="Tritavix – Google review cards with NFC and QR"><meta property="og:description" content="A tap or scan opens your Google review page. ₹999 once. Thane and Mumbai."><link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/site.css"></head><body>
+<header class="wrap bar"><a class="logo brand" href="/"><img src="/logo.png" alt="" width="56" height="36">Tritavix</a><button class="menu btn ghost" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.parentNode.classList.toggle('open'))">Menu</button><nav><a href="/#how">How it works</a><a href="/#price">Price</a><a href="/about">About</a><a href="/contact">Contact</a><a class="btn" href="https://wa.me/918624855979?text=Hi%20Tritavix%2C%20I%20want%20a%20review%20card.">Order on WhatsApp</a></nav></header>
 <main>
-<section class="hero"><div class="wrap split">
-<div><h1>Your next Google review is one tap away</h1>
-<p class="lead">Put our card on your counter. Customers tap or scan it, and your review page opens. No app needed.</p>
-<a class="btn" data-wa>Order on WhatsApp</a> <a class="btn ghost" href="#how">See how it works</a></div>
-<div class="card"><h2>How was your visit?</h2><div id="qr" aria-label="Sample QR code"></div><p>Tap your phone or scan<br>to review us on Google</p></div>
-</div></section>
-<section class="wrap" id="how"><h2>How it works</h2><ol class="grid">
-<li><h3>Tap or scan</h3><p>The customer holds their phone to the card or points the camera at the code.</p></li>
-<li><h3>Your page opens</h3><p>They land on your Google review page, with no searching.</p></li>
-<li><h3>They write it</h3><p>Every customer gets the same link and writes what they honestly think.</p></li></ol></section>
-<section class="band"><div class="wrap split">
-<div><h2>Pay once</h2><p>For restaurants, salons, clinics, gyms and shops.</p></div>
-<div class="price"><p><strong>₹XXX</strong> per card</p><ul><li>NFC chip and QR code</li><li>Set up for your business</li><li>No monthly fee</li></ul><a class="btn" data-wa>Order on WhatsApp</a></div></div></section>
-<section class="wrap faq"><h2>Questions</h2>
-<details><summary>What if a phone has no NFC?</summary><p>Scan the QR code with the camera. It opens the same page.</p></details>
-<details><summary>Is there a monthly fee?</summary><p>No. You pay once for the card.</p></details>
-<details><summary>Can the link be changed?</summary><p>Yes. Message us and we update it. The card stays the same.</p></details>
-<details><summary>Do you guarantee reviews?</summary><p>No. The card makes reviewing easier, but each customer decides.</p></details></section>
-</main>
-<footer class="wrap">YourBrand is not affiliated with or endorsed by Google.</footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
-<script>
-const WHATSAPP='910000000000'; // your number with country code
-document.querySelectorAll('[data-wa]').forEach(a=>a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hi, I want a review card for my business.')}`);
-if(window.qrcode){const q=qrcode(0,'M');q.addData(location.origin);q.make();document.getElementById('qr').innerHTML=q.createSvgTag({scalable:true,margin:0})}
-</script></body></html>
+<section class="hero"><div class="wrap split"><div><h1>Your next Google review is one tap away</h1><p class="lead">Put our card on your counter. Customers tap or scan it, and your review page opens. No app needed.</p><a class="btn" href="https://wa.me/918624855979?text=Hi%20Tritavix%2C%20I%20want%20a%20review%20card.">Order on WhatsApp</a> <a class="btn ghost" href="#how">See how it works</a></div>
+<div class="card"><h2>How was your visit?</h2><div id="qr" aria-label="QR code to this website"></div><p>Tap your phone or scan<br>to review us on Google</p></div></div></section>
+<section class="wrap reveal" id="how"><h2>How it works</h2><ol class="grid"><li><h3>Tap or scan</h3><p>The customer holds their phone to the card or points the camera at the code.</p></li><li><h3>Your page opens</h3><p>They land on your Google review page, with no searching.</p></li><li><h3>They write it</h3><p>Every customer gets the same link and writes what they honestly think.</p></li></ol></section>
+<section class="band reveal" id="price"><div class="wrap split"><div><h2>Pay once</h2><p>For restaurants, salons, clinics, gyms and shops in Thane, Mumbai and Mumbai Suburban.</p></div><div class="price"><p><strong>₹999</strong> per card</p><ul><li>NFC chip and QR code</li><li>Set up for your business</li><li>Free delivery in 3–5 working days</li><li>Pay online or offline</li><li>No monthly fee</li></ul><a class="btn" href="https://wa.me/918624855979?text=Hi%20Tritavix%2C%20I%20want%20a%20review%20card.">Order on WhatsApp</a></div></div></section>
+<section class="wrap faq reveal"><h2>Questions</h2><details><summary>What if a phone has no NFC?</summary><p>Scan the QR code with the camera. It opens the same page.</p></details><details><summary>Is there a monthly fee?</summary><p>No. You pay ₹999 once per card.</p></details><details><summary>Can the link be changed?</summary><p>Yes. Fixes are free. Moving the card to another business is free for the first year, then ₹99.</p></details><details><summary>What if the card gets damaged?</summary><p>Damage isn’t refundable. We can replace the card for ₹499.</p></details><details><summary>Do you guarantee reviews?</summary><p>No. The card makes reviewing easier, but each customer decides.</p></details></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script><script>if(window.qrcode){const q=qrcode(0,'M');q.addData(location.origin);q.make();document.getElementById('qr').innerHTML=q.createSvgTag({scalable:true,margin:0})}</script></main>
+<footer><div class="wrap foot"><div><img src="/logo-white.png" alt="Tritavix" width="90"><p>Google review cards with NFC and QR.</p></div><nav><a href="/about">About</a><a href="/contact">Contact</a><a href="https://www.instagram.com/tritavix">Instagram</a></nav><nav><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a></nav></div><p class="wrap">Tritavix is not affiliated with or endorsed by Google.</p></footer></body></html>
