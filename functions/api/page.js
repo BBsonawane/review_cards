@@ -1,7 +1,7 @@
 import { render } from '../page.js';
 const fail = error => Response.json({ error }, { status: 400 });
 const img = (v, max) => typeof v === 'string' && v.length < max && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : '';
-const color = v => /^#[0-9a-f]{6}$/i.test(v) ? v : '#15291c';
+const color = v => v === 'transparent' || /^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(v) ? v : '#15291c';
 
 function toUrl(type, v) {
   v = String(v || '').trim();

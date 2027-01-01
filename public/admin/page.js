@@ -20,23 +20,40 @@ function drop(box,options,value,pick){
   for(const o of options){const li=make(`<li><button type="button">${o[2]?icon(o[2]):''}${o[1]}</button></li>`);li.firstChild.onclick=()=>{box.classList.remove('open');show(o[0]);pick(o[0])};ul.append(li)}
   b.onclick=()=>toggle(box);box.replaceChildren(b,ul);show(value);
 }
-const hex=(h,s,v)=>'#'+[5,3,1].map(n=>{const k=(n+h/60)%6;return Math.round(255*v*(1-s*Math.max(0,Math.min(k,4-k,1)))).toString(16).padStart(2,'0')}).join('');
-function hsv(c){const[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255),v=Math.max(r,g,b),d=v-Math.min(r,g,b);
+const to2=n=>Math.round(n).toString(16).padStart(2,'0');
+const rgbOf=(h,s,v)=>[5,3,1].map(n=>{const k=(n+h/60)%6;return Math.round(255*v*(1-s*Math.max(0,Math.min(k,4-k,1))))});
+function hsv(r,g,b){r/=255;g/=255;b/=255;const v=Math.max(r,g,b),d=v-Math.min(r,g,b);
   const h=!d?0:v===r?((g-b)/d+6)%6:v===g?(b-r)/d+2:(r-g)/d+4;return[h*60,v?d/v:0,v]}
+const parse=c=>/^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(c)?[1,3,5,7].map(i=>i<c.length?parseInt(c.slice(i,i+2),16):255):null;
+function toHsl(h,s,v){const l=v*(1-s/2),m=Math.min(l,1-l);return[h,m?(v-l)/m*100:0,l*100]}
+function fromHsl(h,s,l){s/=100;l/=100;const v=l+s*Math.min(l,1-l);return[h,v?2*(1-l/v):0,v]}
 function picker(box){
-  const k=box.dataset.k;let[h,s,v]=hsv(data[k]);
-  const sw=make('<button type="button" class="swatch"></button>'),pop=make('<div class="pop picker"><div class="wheel"><i></i></div><input type="range" min="5" max="100" aria-label="Brightness"><input aria-label="HEX colour" maxlength="7"><small></small></div>');
-  const[wheel,range,text,small]=pop.children,dot=wheel.firstChild;sw.setAttribute('aria-label','Pick '+box.textContent);box.append(sw,pop);
-  const paint=()=>{const c=hex(h,s,v);data[k]=c;sw.style.background=c;text.value=c.toUpperCase();range.value=v*100;
-    small.textContent='RGB '+[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)).join(', ');
-    const shade=`rgba(0,0,0,${1-v})`;wheel.style.background=`linear-gradient(${shade},${shade}),radial-gradient(closest-side,#fff,#fff0),conic-gradient(from 90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)`;
-    dot.style.left=50+Math.cos(h*Math.PI/180)*s*50+'%';dot.style.top=50+Math.sin(h*Math.PI/180)*s*50+'%'};
-  const changed=()=>{paint();data.bg='colors';bgDrop();preview()};
-  const move=e=>{const r=wheel.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1;h=(Math.atan2(y,x)*180/Math.PI+360)%360;s=Math.min(1,Math.hypot(x,y));changed()};
-  wheel.onpointerdown=e=>{wheel.setPointerCapture(e.pointerId);move(e);wheel.onpointermove=move};wheel.onpointerup=wheel.onpointercancel=()=>wheel.onpointermove=null;
-  range.oninput=()=>{v=range.value/100;changed()};
-  text.onchange=()=>{if(/^#[0-9a-f]{6}$/i.test(text.value)){[h,s,v]=hsv(text.value);changed()}else{say('Enter a colour like #6FA84A.',true);paint()}};
-  sw.onclick=()=>toggle(box);paint();
+  const k=box.dataset.k,start=parse(data[k]);
+  let[h,s,v]=hsv(...(start||[21,41,28]).slice(0,3)),al=start?start[3]/255:1,none=!start,tab=0;
+  const sw=make('<button type="button" class="swatch"></button>');
+  const pop=make(`<div class="pop picker"><div class="tabs"><i></i>${['Hex','RGB','HSL','Null'].map(t=>`<button type="button">${t}</button>`).join('')}</div><div class="area"><b></b></div><div class="sliders"><button type="button" class="eye" aria-label="Pick a colour from the screen">⦿</button><input type="range" class="hue" max="360" aria-label="Hue"><input type="range" class="alpha" max="100" aria-label="Opacity"></div><div class="vals"></div></div>`);
+  const[tabs,area,sl,vals]=pop.children,[eye,hue,alpha]=sl.children,dot=area.firstChild,btns=[...tabs.querySelectorAll('button')];
+  sw.setAttribute('aria-label','Pick '+box.textContent);box.append(sw,pop);
+  const value=()=>none?'transparent':'#'+rgbOf(h,s,v).map(to2).join('')+(al<1?to2(al*255):'');
+  const paint=()=>{const c=value(),solid='#'+rgbOf(h,s,v).map(to2).join('');
+    sw.style.setProperty('--c',c);area.style.background=`linear-gradient(#0000,#000),linear-gradient(90deg,#fff,${'#'+rgbOf(h,1,1).map(to2).join('')})`;
+    dot.style.left=s*100+'%';dot.style.top=(1-v)*100+'%';dot.style.background=solid;hue.value=h;alpha.value=al*100;alpha.style.setProperty('--c',solid);
+    tabs.firstChild.style.transform=`translateX(${tab*100}%)`;pop.classList.toggle('null',tab===3);fields()};
+  const apply=()=>{data[k]=value();data.bg='colors';bgDrop();paint();preview()};
+  const field=(label,val,set)=>{const l=make(`<label>${label}<input value="${val}"></label>`),i=l.firstElementChild;i.onchange=()=>set(i.value.trim());return l};
+  function fields(){
+    if(tab===3)return vals.replaceChildren('No colour: the dark base shows through.');
+    const pct=field('A%',Math.round(al*100),x=>{al=Math.min(1,Math.max(0,(parseFloat(x)||0)/100));none=false;apply()});
+    if(tab===0)return vals.replaceChildren(field('#',rgbOf(h,s,v).map(to2).join('').toUpperCase(),x=>{const p=parse('#'+x.replace('#',''));if(!p)return say('Enter a colour like 6FA84A.',true);[h,s,v]=hsv(...p.slice(0,3));none=false;apply()}),pct);
+    const nums=(tab===1?rgbOf(h,s,v):toHsl(h,s,v)).map(Math.round),max=tab===1?[255,255,255]:[360,100,100];
+    vals.replaceChildren(...[...(tab===1?'RGB':'HSL')].map((n,i)=>field(n,nums[i],x=>{nums[i]=Math.min(max[i],Math.max(0,+x||0));[h,s,v]=tab===1?hsv(...nums):fromHsl(...nums);none=false;apply()})),pct);
+  }
+  btns.forEach((b,i)=>b.onclick=()=>{tab=i;if(i===3){none=true;apply()}else{if(none){none=false;apply()}else paint()}});
+  const move=e=>{const r=area.getBoundingClientRect();s=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));v=1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));none=false;if(tab===3)tab=0;apply()};
+  area.onpointerdown=e=>{area.setPointerCapture(e.pointerId);move(e);area.onpointermove=move};area.onpointerup=area.onpointercancel=()=>area.onpointermove=null;
+  hue.oninput=()=>{h=+hue.value;none=false;apply()};alpha.oninput=()=>{al=alpha.value/100;none=false;apply()};
+  eye.hidden=!window.EyeDropper;eye.onclick=async()=>{try{const{sRGBHex}=await new EyeDropper().open();[h,s,v]=hsv(...parse(sRGBHex).slice(0,3));none=false;apply()}catch{}};
+  sw.onclick=()=>toggle(box);if(none)tab=3;paint();
 }
 function upload(box){
   const k=box.dataset.k,name=box.textContent;
