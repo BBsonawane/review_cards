@@ -50,7 +50,7 @@ function toggle(n){
 function node(c){
   if(nodes.has(c.code))return nodes.get(c.code);
   const n=$('#row').content.firstElementChild.cloneNode(true),f=n.querySelector('form'),msg=n.querySelector('.msg'),pick=n.querySelector('.pick');
-  n.querySelector('code').textContent=c.code;pick.setAttribute('aria-label','Select '+c.code);
+  n.querySelector('code').textContent=c.code;n.querySelector('.mini').href='/admin/page?code='+c.code;pick.setAttribute('aria-label','Select '+c.code);
   pick.onchange=()=>{pick.checked?picked.add(c.code):picked.delete(c.code);buttons()};
   n.querySelector('.head').onclick=()=>toggle(n);fill(n,c);
   f.onsubmit=async e=>{e.preventDefault();say(msg,'Saving…');
