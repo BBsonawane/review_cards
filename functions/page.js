@@ -7,7 +7,7 @@ export function render(card, d) {
   const back = d.bg === 'image' && d.image ? `linear-gradient(#0006,#0008),url(${d.image}) center/cover` : `linear-gradient(160deg,${a},${b})`;
   const btn = (type, label, url, main) => `<a class="g${main ? ' main' : ''}" href="${esc(url)}" rel="noopener"><svg viewBox="0 0 24 24"><path d="${I[type] || I.link}"/></svg><span>${esc(label)}</span></a>`;
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(card.shop)}</title><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Instrument+Sans:wght@500;600&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box;margin:0}body{min-height:100vh;font:600 1rem 'Instrument Sans',system-ui,sans-serif;color:#fff;text-align:center;padding:48px 20px 24px}
+*{box-sizing:border-box;margin:0}body{min-height:100vh;font:600 1rem 'Instrument Sans',system-ui,sans-serif;color:#fff;text-align:center;padding:48px 20px calc(96px + env(safe-area-inset-bottom,0px))}
 .bg{position:fixed;inset:0;background:${back},#15291c;z-index:-1}.bg::before,.bg::after{content:'';position:absolute;width:260px;height:260px;border-radius:50%;background:#b9ee7a59;top:8%;left:-80px;filter:blur(8px)}.bg::after{top:58%;left:auto;right:-90px;background:#ffffff40}
 main{max-width:420px;margin:auto;display:grid;gap:14px}.logo{width:96px;height:96px;margin:auto;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-size:2.4rem}
 h1{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-size:1.9rem;overflow-wrap:anywhere}p{opacity:.9}

@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/favicon.png"><title>Card admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Instrument+Sans:wght@400;500;600&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/admin/admin.css?v=3"></head>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/admin/admin.css?v=9"></head>
 <body><div class="app"><aside><b class="brand">Tritavix</b><nav><button data-tab="home">Overview</button><button data-tab="create">Create</button><button data-tab="free">Not used</button><button data-tab="used">In use</button></nav></aside>
-<main><a href="/admin/logout" style="float:right">Log out</a><h1 id="title">Overview</h1><p class="msg" id="status" role="status">Loading cards…</p>
+<main><a class="btn ghost logout" href="/admin/logout">Log out</a><h1 id="title">Overview</h1><p class="msg" id="status" role="status">Loading cards…</p>
 <section id="home"><div class="stats" id="stats"></div>
 <div class="charts"><div class="panel"><h2>Scans, last 14 days</h2><div id="trend"></div></div><div class="panel"><h2>Card stock</h2><div id="donut"></div></div></div>
 <div class="panel"><h2>Money by shop</h2><p class="key"><i></i>Collected <i class="due"></i>Due</p><div id="chart"></div></div>

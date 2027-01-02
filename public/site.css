@@ -2,8 +2,17 @@ a{color:inherit}.btn.ghost{color:var(--ink)}a.btn:not(.ghost){color:#fff}
 .bar{position:relative;flex-wrap:wrap}.logo{display:flex;align-items:center;gap:8px;text-decoration:none}.logo img{object-fit:contain}
 .bar nav{display:flex;align-items:center;gap:24px}.bar nav a:not(.btn){text-decoration:none}.bar nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px}.menu{display:none}
 .doc{max-width:720px;padding-block:56px 72px;min-height:55vh}.doc h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:20px}.doc h2{font-size:1.3rem;margin:28px 0 6px}.doc p{margin-bottom:12px}
-footer{background:var(--ink);color:#fff;border:0;padding-block:40px 20px}.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px;margin-bottom:28px}.foot nav{display:grid;gap:8px;align-content:start}
 section[id]{scroll-margin-top:16px}main{animation:rise .4s ease both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @supports (animation-timeline:view()){.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 30%}}
 @media(max-width:760px){.menu{display:block}.bar nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:14px;padding-bottom:8px;text-align:center}.bar.open nav{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+footer{background:var(--ink);color:#fff;border:0;padding-block:48px 24px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:32px}.flogo{display:flex;align-items:center;gap:10px;font:600 1.4rem 'Bricolage Grotesque',sans-serif}.about p{margin-top:12px;opacity:.75;max-width:30ch}
+.foot nav,.reach{display:grid;gap:10px;align-content:start;justify-items:start}.foot b{font-family:'Bricolage Grotesque',sans-serif}.foot nav a{text-decoration:none;opacity:.75}.foot a:hover{opacity:1}
+.foot a.cta{background:var(--lime);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap;border-radius:8px;padding:10px 18px}
+.social{display:flex;gap:10px;margin-top:4px}.social a{display:grid;place-items:center;width:40px;height:40px;border:1px solid #fff4;border-radius:50%}.social svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+footer .legal{text-align:center;border-top:1px solid #fff2;margin-top:36px;padding-top:20px;opacity:.7;font-size:.9rem}
+.hero .card{width:100%;max-width:420px}.hero .card h2{white-space:nowrap;font-size:clamp(1.25rem,6vw,1.8rem)}
+@media(max-width:760px){.foot{grid-template-columns:1fr 1fr;gap:28px 16px}.about,.reach{grid-column:1/-1}.reach .cta{justify-self:stretch;text-align:center}
+.hero .split>div:first-child{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}.hero h1,.hero .lead{grid-column:1/-1}.hero .split>div:first-child .btn{display:grid;place-items:center;margin:0;padding:12px 4px;font-size:.92rem}
+.hero .card{max-width:none;padding:24px 20px}footer{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}}

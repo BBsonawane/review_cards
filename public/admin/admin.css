@@ -28,3 +28,8 @@ dialog{margin:auto;width:min(420px,100% - 32px);border:1px solid var(--line);bor
 @media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.charts,.create{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.app{display:block}aside{display:contents}aside .brand{display:none}aside nav{top:0;z-index:6;margin:0;padding:8px;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--ink)}nav button{text-align:center;padding:10px 2px;font-size:.9rem}main{padding:20px 14px}.stat{flex-direction:column;align-items:flex-start}.row form{grid-template-columns:minmax(0,1fr)}.bar-row{grid-template-columns:minmax(0,1fr) auto}.track{grid-row:2;grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.logout{float:right;border-radius:99px;background:#fff}.logout:hover{background:var(--tint)}.app{min-height:100dvh}
+@media(max-width:700px){main{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+.row form .bulk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row form .bulk .btn{text-align:center;padding-inline:6px}.row form .bulk>:first-child,.row form .bulk>:last-child{grid-column:1/-1}
+#manage>.bulk{display:grid;grid-template-columns:1fr 1fr;gap:10px}#manage>.bulk .btn{padding-inline:6px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tools>input{grid-column:1/-1;grid-row:1;width:100%}.tools .drop>button{width:100%}}
