@@ -74,8 +74,10 @@ function card(l){
   const el=make('<div class="lk"><button type="button" class="grip" aria-label="Drag to reorder, or use arrow keys">⠿</button><div class="fields"><div></div><input aria-label="Label" maxlength="40"><input aria-label="Link or number"><div class="acts"><button type="button" class="btn ghost">Remove</button><button type="button" class="btn">Save</button></div></div></div>');
   const[grip,fields]=el.children,[type,label,value,acts]=fields.children,[del,save]=acts.children;el.link=l;
   label.value=l.label;value.value=l.value;value.placeholder=TYPES[l.type][1];
-  drop(type,Object.entries(TYPES).map(([k,t])=>[k,k[0].toUpperCase()+k.slice(1),k]),l.type,k=>{l.type=k;l.label=label.value=TYPES[k][0];value.placeholder=TYPES[k][1];preview()});
+  drop(type,Object.entries(TYPES).map(([k,t])=>[k,k[0].toUpperCase()+k.slice(1),k]),l.type,k=>{l.type=k;mb.hidden=k!=='menu';l.label=label.value=TYPES[k][0];value.placeholder=TYPES[k][1];preview()});
   label.oninput=()=>{l.label=label.value;preview()};value.oninput=()=>{l.value=value.value;preview()};
+  const mb=make('<button type="button" class="btn ghost">Customize menu / catalog page</button>');acts.before(mb);mb.hidden=l.type!=='menu';
+  mb.onclick=()=>{l.value=value.value=`/r/${code}/menu`;preview();open('/admin/menu?code='+code,'_blank')};
   del.onclick=()=>{data.links=data.links.filter(x=>x!==l);el.remove();preview();say('Removed. Press Save page to keep this.')};
   save.onclick=async()=>{
     if(!full(l))return say('Add a label and a link or number first.',true);

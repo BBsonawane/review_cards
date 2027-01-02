@@ -40,5 +40,6 @@ export async function onRequest({ request, env }) {
   if (!sql) return fail('Unknown action.');
   await db.prepare(sql).bind(...codes).run();
   if (method === 'DELETE' || b.action === 'reset') await db.prepare(`DELETE FROM pages ${where}`).bind(...codes).run();
+  if (method === 'DELETE' || b.action === 'reset') await db.prepare(`DELETE FROM menus ${where}`).bind(...codes).run().catch(console.error);
   return Response.json({ ok: true });
 }

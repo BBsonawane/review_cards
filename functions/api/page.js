@@ -12,6 +12,7 @@ function toUrl(type, v) {
   }
   if (type === 'instagram' && /^@?[\w.]+$/.test(v)) return `https://www.instagram.com/${v.replace('@', '')}`;
   if (type === 'upi' && /^[\w.-]+@\w+$/.test(v)) return `upi://pay?pa=${v}`;
+  if (type === 'menu' && /^\/r\/[A-Z0-9]+\/menu$/.test(v)) return v;
   return /^(https:\/\/|tel:|upi:|mailto:)/i.test(v) ? v : '';
 }
 
