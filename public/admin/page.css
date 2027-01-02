@@ -35,3 +35,4 @@ header h2{margin:0;line-height:1}.acts{display:grid;grid-template-columns:1fr 1f
 .picker .vals input:hover,.picker .vals input:focus{background:#fff;border-color:var(--line);outline:0}.picker .vals input:focus{border-color:var(--ink)}
 .picker.null .vals{display:block;white-space:normal;text-align:center}
 @media(max-width:800px){main{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}}
+[hidden]{display:none!important}
